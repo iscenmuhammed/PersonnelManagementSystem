@@ -1,0 +1,54 @@
+﻿@model Personel
+@{
+    ViewData["Title"] = "Personel Detay";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-gradient bg-primary text-white">
+            <h3 class="mb-0">👤 Personel Bilgileri</h3>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <strong>Ad:</strong>
+                    <p class="text-dark">@Model.Ad</p>
+                </div>
+                <div class="col-md-6">
+                    <strong>Soyad:</strong>
+                    <p class="text-dark">@Model.Soyad</p>
+                </div>
+                <div class="col-md-6">
+                    <strong>Doğum Tarihi:</strong>
+                    <p class="text-dark">@Model.DogumTarihi?.ToString("dd.MM.yyyy")</p>
+                </div>
+                <div class="col-md-6">
+                    <strong>Cinsiyet:</strong>
+                    <p class="text-dark">@Model.Cinsiyet</p>
+                </div>
+                <div class="col-md-6">
+                    <strong>Telefon:</strong>
+                    <p class="text-dark">@Model.Telefon</p>
+                </div>
+                <div class="col-md-6">
+                    <strong>Eposta:</strong>
+                    <p class="text-dark">@Model.Eposta</p>
+                </div>
+                <div class="col-md-6">
+                    <strong>Aktif:</strong>
+                    <span class="badge @(Model.Aktif == 1 ? "bg-success" : "bg-danger")">
+                        @(Model.Aktif == 1 ? "Evet" : "Hayır")
+                    </span>
+                </div>
+                <div class="col-md-6">
+                    <strong>Pozisyon:</strong>
+                    <p class="text-dark">@Model.Pozisyon?.Ad</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-end">
+            <a asp-action="Index" class="btn btn-outline-primary">← Geri Dön</a>
+        </div>
+    </div>
+</div>

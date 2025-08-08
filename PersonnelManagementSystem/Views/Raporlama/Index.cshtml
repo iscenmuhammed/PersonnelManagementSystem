@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewData["Title"] = "Departman Raporları";
+}
+
+<h2 class="text-center mt-4 mb-4">Departman Bazlı Raporlama</h2>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Departman</th>
+            <th>Toplam Personel</th>
+            <th>Ortalama Yaş</th>
+            <th>Aktif Personel</th>
+            <th>Pasif Personel</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.DepartmanAdi</td>
+                <td>@item.ToplamPersonel</td>
+                <td>@item.OrtalamaYas</td>
+                <td>@item.AktifPersonel</td>
+                <td>@item.PasifPersonel</td>
+            </tr>
+        }
+    </tbody>
+</table>

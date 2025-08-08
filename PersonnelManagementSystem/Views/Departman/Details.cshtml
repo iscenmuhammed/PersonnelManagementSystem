@@ -1,0 +1,30 @@
+﻿@model PersonnelManagementSystem.Models.Departman
+
+@{
+    ViewData["Title"] = "Departman Detayları";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0 w-50 mx-auto">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">📋 @ViewData["Title"]</h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tr>
+                    <th class="w-25">ID</th>
+                    <td>@Model.Id</td>
+                </tr>
+                <tr>
+                    <th>Ad</th>
+                    <td>@Model.Ad</td>
+                </tr>
+            </table>
+
+            <div class="text-end">
+                <a asp-action="Index" class="btn btn-outline-secondary">⬅️ Geri Dön</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+﻿@model PersonnelManagementSystem.Models.Pozisyon
+
+@{
+    ViewData["Title"] = "Pozisyon Düzenle";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">@ViewData["Title"]</h2>
+
+    <form asp-action="Edit">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Ad" class="form-label fw-bold"></label>
+            <input asp-for="Ad" class="form-control" />
+            <span asp-validation-for="Ad" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="DepartmanId" class="form-label fw-bold"></label>
+            <select asp-for="DepartmanId" class="form-select" asp-items="ViewBag.DepartmanId">
+                <option value="">-- Departman Seçiniz --</option>
+            </select>
+            <span asp-validation-for="DepartmanId" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

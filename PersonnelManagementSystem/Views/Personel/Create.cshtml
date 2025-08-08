@@ -1,0 +1,71 @@
+﻿@model Personel
+@{
+    ViewData["Title"] = "Yeni Personel Ekle";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">👤 Yeni Personel Ekle</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Ad" class="form-label fw-bold"></label>
+                        <input asp-for="Ad" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Soyad" class="form-label fw-bold"></label>
+                        <input asp-for="Soyad" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="DogumTarihi" class="form-label fw-bold"></label>
+                        <input asp-for="DogumTarihi" class="form-control" type="date" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Cinsiyet" class="form-label fw-bold"></label>
+                        <select asp-for="Cinsiyet" class="form-select">
+                            <option value="Erkek">Erkek</option>
+                            <option value="Kadın">Kadın</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Telefon" class="form-label fw-bold"></label>
+                        <input asp-for="Telefon" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Eposta" class="form-label fw-bold"></label>
+                        <input asp-for="Eposta" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PozisyonId" class="form-label fw-bold"></label>
+                        <select asp-for="PozisyonId" class="form-select" asp-items="ViewBag.PozisyonId">
+                            <option value="">-- Pozisyon Seçiniz --</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Aktif" class="form-label fw-bold"></label>
+                        <select asp-for="Aktif" class="form-select">
+                            <option value="1">Evet</option>
+                            <option value="0">Hayır</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success me-2">💾 Kaydet</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

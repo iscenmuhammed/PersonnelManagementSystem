@@ -1,0 +1,30 @@
+﻿@model PersonnelManagementSystem.Models.Departman
+
+@{
+    ViewData["Title"] = "Departman Düzenle";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">✏️ Departman Düzenle</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Ad" class="form-label fw-bold"></label>
+                    <input asp-for="Ad" class="form-control" />
+                    <span asp-validation-for="Ad" class="text-danger"></span>
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-primary me-2">💾 Kaydet</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">⬅️ İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

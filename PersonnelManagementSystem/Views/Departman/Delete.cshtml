@@ -1,0 +1,30 @@
+﻿@model PersonnelManagementSystem.Models.Departman
+
+@{
+    ViewData["Title"] = "Departman Sil";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5">
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h3 class="mb-0">🗑️ Silme Onayı</h3>
+        </div>
+        <div class="card-body">
+            <p class="fs-5">Bu departmanı silmek istediğinize emin misiniz?</p>
+
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><strong>ID:</strong> @Model.Id</li>
+                <li class="list-group-item"><strong>Ad:</strong> @Model.Ad</li>
+            </ul>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-danger me-2">Evet, Sil</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

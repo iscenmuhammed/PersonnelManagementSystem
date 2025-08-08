@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center fw-bold text-primary">📊 Personel Yönetim Sistemi Dashboard</h2>
+
+    <!-- Dashboard Cards -->
+    <div class="row g-4">
+        <!-- Toplam Personel -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded bg-success text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-semibold">Toplam Personel</h5>
+                    <p class="card-text display-6">8</p>
+                    <a href="/Personel/Index" class="btn btn-outline-light btn-sm">Görüntüle</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Departman Sayısı -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded bg-warning text-dark">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-semibold">Departman Sayısı</h5>
+                    <p class="card-text display-6">15</p>
+                    <a href="/Departman/Index" class="btn btn-outline-dark btn-sm">Görüntüle</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pozisyonlar -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded bg-danger text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-semibold">Pozisyonlar</h5>
+                    <p class="card-text display-6">13</p>
+                    <a href="/Pozisyon/Index" class="btn btn-outline-light btn-sm">Görüntüle</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kullanıcılar -->
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded bg-info text-white">
+                <div class="card-body text-center">
+                    <h5 class="card-title fw-semibold">Kullanıcılar</h5>
+                    <p class="card-text display-6">4</p>
+                    <a href="/Kullanici/Index" class="btn btn-outline-light btn-sm">Görüntüle</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Kısa Yollar -->
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <h4 class="fw-bold mb-3">📌 Kısa Yollar</h4>
+            <a href="/Personel/Create" class="btn btn-success m-2">+ Yeni Personel Ekle</a>
+            <a href="/Departman/Create" class="btn btn-secondary m-2">+ Yeni Departman Ekle</a>
+            <a href="/Pozisyon/Create" class="btn btn-dark m-2">+ Yeni Pozisyon Ekle</a>
+            
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@model List<PersonnelManagementSystem.Models.Personel>
+
+@{
+    ViewData["Title"] = "Aktif Personeller Raporu";
+}
+
+<div class="container mt-5">
+    <h2>@ViewData["Title"]</h2>
+
+    <!-- Aktif Personel Tablosu -->
+    <table class="table table-bordered table-striped shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Ad</th>
+                <th>Soyad</th>
+                <th>Telefon</th>
+                <th>Eposta</th>
+                <th>Pozisyon</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var personel in Model)
+            {
+                <tr>
+                    <td>@personel.Ad</td>
+                    <td>@personel.Soyad</td>
+                    <td>@personel.Telefon</td>
+                    <td>@personel.Eposta</td>
+                    <td>@personel.Pozisyon?.Id</td>
+                </tr>
+            }
+            <a href="/Rapor/ExcelAktifPersoneller" class="btn btn-success mb-3">
+                Excel Olarak İndir
+            </a>
+        </tbody>
+    </table>
+
+    <!-- Rapor için bir buton -->
+    <a href="/Rapor/Index" class="btn btn-primary mb-4">Tekrar Yükle</a>
+</div>
